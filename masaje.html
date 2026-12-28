@@ -666,7 +666,10 @@ document.querySelectorAll("[data-track]").forEach(function (a) {
   a.addEventListener("click", function () { track(a.getAttribute("data-track"), { link_location: "masaje" }); });
 });
 
-apply(pickLang());
+/* ?lang=en o ?lang=es en la dirección (QR de los flyers) define el idioma y lo recuerda */
+const urlLang = new URLSearchParams(location.search).get("lang");
+if (urlLang === "es" || urlLang === "en") { try { localStorage.setItem("sol-lang", urlLang); } catch (e) {} }
+apply(urlLang === "es" || urlLang === "en" ? urlLang : pickLang());
 </script>
 </body>
 </html>
